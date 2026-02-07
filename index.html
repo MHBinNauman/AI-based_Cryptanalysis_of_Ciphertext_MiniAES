@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Based Attack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quantico', sans-serif;
+            background: linear-gradient(180deg, #18263A, #526d82);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            max-width: 1400px;
+        }
+
+        .card {
+            width: 450px;
+            min-height: 550px;
+            padding: 25px;
+            border-radius: 20px;
+            background: linear-gradient(300deg, #9db2bf,#526d82, #9db2bf);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #18263a, #27374d);
+            padding: 12px 25px;
+            border-radius: 100px;
+            display: inline-block;
+            align-self: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #ddd;
+            margin-bottom: 3px;
+        }
+
+        textarea {
+            width: 95%;
+            height: 70px;
+            font-family: 'Quantico', sans-serif;
+            font-size: 0.95rem;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border-radius: 20px;
+            border: 2px solid #444;
+            background: #dedee6;
+            color: #333;
+            resize: none;
+            overflow: auto;
+            transition: all 0.3s ease;
+            box-sizing: content-box;
+        }
+
+        textarea:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            border-color: #777;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            flex-wrap: wrap;
+            gap: 5px;
+            color: white;
+        }
+
+        .shift-control {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .shift-input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="text"] {
+            font-family: 'Quantico', monospace;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 2px solid #444;
+            background: #dedee6;
+            color: #000000;
+            width: 170px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-color: #777;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #999;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .shift-value {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        button {
+            background: linear-gradient(145deg, #18263a, #27374d);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 3px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quantico', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        button:hover {
+            background: linear-gradient(145deg, #777, #444);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .run-btn {
+            background: linear-gradient(145deg, #27374d, #18263a);
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 10px 25px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            border: 2px solid #444;
+            background: #dedee6;
+            color: #333;
+            font-family: 'Quantico', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        select:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-color: #777;
+        }
+
+        .status-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 10px;
+            margin: 10px 0;
+            color: white;
+            font-size: 0.85rem;
+            min-height: 30px;
+        }
+
+        .loading {
+            display: inline-block;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 600px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ENCRYPT CARD -->
+    <div class="card">
+        <h1>Encrypt</h1>
+
+        <label for="encryptInput">Input Text:</label>
+        <textarea id="encryptInput" placeholder="Enter your message here..."></textarea>
+
+        <div class="shift-control">
+            <label for="encryptShift">Key (16-bit binary):</label>
+            <div class="shift-input-row">
+                <input type="text" id="encryptShift" value="1100000011100100" maxlength="16" placeholder="1100000011100100">
+                <span class="shift-value" id="encryptShiftValue">(49380)</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="encryptUploadBtn">Upload File</button>
+        </div>
+
+        <label for="encryptOutput">Output Text:</label>
+        <textarea id="encryptOutput" readonly></textarea>
+
+        <div class="button-group">
+            <button class="run-btn" id="encryptRunBtn">Encrypt</button>
+            <button id="encryptSaveBtn">Save Result</button>
+            <button id="encryptClearBtn">Clear All</button>
+        </div>
+    </div>
+
+    <!-- BRUTEFORCE CARD -->
+    <div class="card">
+        <h1>AI Based Cyber Attack</h1>
+
+        <label for="bruteforceInput">Encrypted Text (Base64):</label>
+        <textarea id="bruteforceInput" placeholder="  "></textarea>
+
+        <div class="status-box" id="statusBox">
+            Ready to RUN AI Attack...
+        </div>
+
+        <label for="keySelect">Top 7 Most Likely Keys:</label>
+        <select id="keySelect" disabled>
+            <option value="">Run AI attack first...</option>
+        </select>
+
+        <label for="bruteforceOutput">Decrypted Text:</label>
+        <textarea id="bruteforceOutput" readonly></textarea>
+
+        <div class="button-group">
+            <button class="run-btn" id="bruteforceRunBtn">Run Attack</button>
+            <button id="bruteforceSaveBtn">Save Result</button>
+            <button id="bruteforceClearBtn">Clear All</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // UTILITY FUNCTIONS
+    // ============================================================
+    
+    function validateBinaryInput(input) {
+        input.value = input.value.replace(/[^01]/g, '');
+        if (input.value.length > 16) {
+            input.value = input.value.substring(0, 16);
+        }
+    }
+
+    function updateShiftValue(shiftInputId, shiftValueId) {
+        const shiftInput = document.getElementById(shiftInputId);
+        const shiftValue = document.getElementById(shiftValueId);
+        const binary = shiftInput.value.replace(/[^01]/g, '');
+        const decimal = binary === '' ? 0 : parseInt(binary, 2);
+        shiftValue.textContent = `(${decimal})`;
+    }
+
+    function setStatus(message, isLoading = false) {
+        const statusBox = document.getElementById('statusBox');
+        if (isLoading) {
+            statusBox.innerHTML = `<span class="loading">${message}</span>`;
+        } else {
+            statusBox.textContent = message;
+        }
+    }
+
+    // ============================================================
+    // ENCRYPT FUNCTIONS
+    // ============================================================
+
+    async function encryptText() {
+        const inputText = document.getElementById('encryptInput').value;
+        const keyText = document.getElementById('encryptShift').value.trim();
+        
+        if (!inputText) {
+            alert('Please enter some text to encrypt');
+            return;
+        }
+        
+        if (keyText.length !== 16 || !/^[01]+$/.test(keyText)) {
+            alert('Please enter a valid 16-bit binary key (e.g., 1100000011100100)');
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:5000/encrypt', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    plaintext: inputText,
+                    key: keyText
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server returned ${response.status}: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+
+            if (data.success) {
+                const ciphertext = data.ciphertext;
+                document.getElementById('encryptOutput').value = ciphertext;
+                document.getElementById('bruteforceInput').value = ciphertext;
+                console.log('Encrypted successfully!', data);
+            } else {
+                alert('Encryption failed: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Encryption error:', error);
+            alert('❌ Cannot connect to server!\n\nMake sure:\n1. Flask server is running (python app.py)\n2. Server shows "Running on http://0.0.0.0:5000"\n3. No firewall blocking port 5000\n\nError: ' + error.message);
+        }
+    }
+
+    // ============================================================
+    // BRUTEFORCE FUNCTIONS
+    // ============================================================
+
+    let currentBruteforceResults = [];
+
+    async function runBruteforce() {
+        const ciphertextBase64 = document.getElementById('bruteforceInput').value.trim();
+        
+        if (!ciphertextBase64) {
+            alert('Please enter encrypted text (base64 format)');
+            return;
+        }
+
+        // Disable button and show loading
+        const bruteforceBtn = document.getElementById('bruteforceRunBtn');
+        bruteforceBtn.disabled = true;
+        setStatus('🔓 Running attack on 65,536 keys...', true);
+
+        try {
+            const response = await fetch('http://localhost:5000/bruteforce', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    ciphertext: ciphertextBase64
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server returned ${response.status}: ${response.statusText}`);
+            }
+
+            const data = await response.json();
+
+            if (data.success) {
+                currentBruteforceResults = data.top_results;
+                
+                // Populate dropdown
+                const keySelect = document.getElementById('keySelect');
+                keySelect.innerHTML = '';
+                keySelect.disabled = false;
+
+                data.top_results.forEach((result, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    const confidence = (result.score * 100).toFixed(2);
+                    const preview = result.plaintext.substring(0, 30);
+                    option.textContent = `#${index + 1}: Key ${result.key} (${confidence}%) - "${preview}..."`;
+                    keySelect.appendChild(option);
+                });
+
+                // Auto-select first result
+                keySelect.selectedIndex = 0;
+                displaySelectedResult();
+
+                setStatus(`✅ AI attack complete! Found ${data.valid_results} valid results. Top confidence: ${(data.top_results[0].score * 100).toFixed(2)}%`);
+            } else {
+                alert('Bruteforce failed: ' + data.error);
+                setStatus('❌ Bruteforce failed');
+            }
+        } catch (error) {
+            console.error('Bruteforce error:', error);
+            alert('❌ Cannot connect to server!\n\nMake sure:\n1. Flask server is running (python app.py)\n2. Server shows "Running on http://0.0.0.0:5000"\n3. Model file (english_classifier_svm.pkl) is loaded\n\nError: ' + error.message);
+            setStatus('❌ Server connection failed');
+        } finally {
+            bruteforceBtn.disabled = false;
+        }
+    }
+
+    function displaySelectedResult() {
+        const keySelect = document.getElementById('keySelect');
+        const selectedIndex = parseInt(keySelect.value);
+        
+        if (isNaN(selectedIndex) || !currentBruteforceResults[selectedIndex]) {
+            return;
+        }
+
+        const result = currentBruteforceResults[selectedIndex];
+        document.getElementById('bruteforceOutput').value = result.plaintext;
+        
+        const confidence = (result.score * 100).toFixed(2);
+        setStatus(`🔑 Key ${result.key} (0x${result.key_hex}, 0b${result.key_binary}) - Confidence: ${confidence}%`);
+    }
+
+    // ============================================================
+    // ENCRYPT CARD EVENT LISTENERS
+    // ============================================================
+
+    const encryptShiftInput = document.getElementById('encryptShift');
+    encryptShiftInput.addEventListener('input', () => {
+        validateBinaryInput(encryptShiftInput);
+        updateShiftValue('encryptShift', 'encryptShiftValue');
+    });
+
+    document.getElementById('encryptRunBtn').addEventListener('click', encryptText);
+
+    document.getElementById('encryptClearBtn').addEventListener('click', () => {
+        document.getElementById('encryptInput').value = '';
+        document.getElementById('encryptOutput').value = '';
+        document.getElementById('encryptShift').value = '1100000011100100';
+        updateShiftValue('encryptShift', 'encryptShiftValue');
+    });
+
+    document.getElementById('encryptSaveBtn').addEventListener('click', () => {
+        const output = document.getElementById('encryptOutput');
+        const blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = "encrypted.txt";
+        link.click();
+    });
+
+    document.getElementById('encryptUploadBtn').addEventListener('click', () => {
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = '.txt';
+        fileInput.onchange = e => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = event => {
+                document.getElementById('encryptInput').value = event.target.result.trim();
+            };
+            reader.readAsText(file);
+        };
+        fileInput.click();
+    });
+
+    // ============================================================
+    // BRUTEFORCE CARD EVENT LISTENERS
+    // ============================================================
+
+    document.getElementById('bruteforceRunBtn').addEventListener('click', runBruteforce);
+
+    document.getElementById('keySelect').addEventListener('change', displaySelectedResult);
+
+    document.getElementById('bruteforceClearBtn').addEventListener('click', () => {
+        document.getElementById('bruteforceInput').value = '';
+        document.getElementById('bruteforceOutput').value = '';
+        document.getElementById('keySelect').innerHTML = '<option value="">Ready for AI attack...</option>';
+        document.getElementById('keySelect').disabled = true;
+        currentBruteforceResults = [];
+        setStatus('Ready to AI attack...');
+    });
+
+    document.getElementById('bruteforceSaveBtn').addEventListener('click', () => {
+        const output = document.getElementById('bruteforceOutput');
+        if (!output.value) {
+            alert('No decrypted text to save');
+            return;
+        }
+        const blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = "decrypted.txt";
+        link.click();
+    });
+
+    // Initialize shift values
+    updateShiftValue('encryptShift', 'encryptShiftValue');
+</script>
+
+</body>
+</html>
