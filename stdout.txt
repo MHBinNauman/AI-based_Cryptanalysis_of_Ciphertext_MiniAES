@@ -1,0 +1,17 @@
+
+============================================================
+[*] LOADING MODEL...
+============================================================
+Attempting custom unpickler (handles class remapping)...
+[OK] Loaded with custom unpickler
+[OK] Model loaded successfully!
+     Model type: <class 'sklearn.calibration.CalibratedClassifierCV'>
+     Features: 225
+============================================================
+============================================================
+[*] Starting MiniAES Bruteforce Server...
+============================================================
+[>] Access the app at: http://localhost:5000
+============================================================
+ * Serving Flask app 'app'
+ * Debug mode: on
